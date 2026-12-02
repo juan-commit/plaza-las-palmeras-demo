@@ -70,6 +70,10 @@ export default {
       const result=await db.prepare("INSERT INTO reservas (id,nombre,telefono,vehiculo,fecha,hora) SELECT ?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM reservas WHERE fecha=? AND hora=? AND estado='confirmada')").bind(id,nombre.trim(),phone,vehiculo,fecha,hora,fecha,hora).run();
       return result.meta.changes ? json(201,{id,estado:'pendiente'}) : json(409,{error:'La franja cambió. Elegí otro horario.'});
     }
+    if(req.method==='GET'&&route==='/api/acceso-demo') {
+      if(env.PALMERAS_MOSTRAR_ACCESO!=='1'||!env.PALMERAS_CLAVE) return json(404,{error:'Acceso de demostración deshabilitado.'});
+      return json(200,{usuario:env.PALMERAS_USUARIO||'admin',clave:env.PALMERAS_CLAVE});
+    }
     if(req.method==='POST'&&route==='/api/login') {
       const {usuario,clave}=await parse(req);
       if(usuario!==(env.PALMERAS_USUARIO||'admin')||!await matches(clave,env.PALMERAS_CLAVE)) {

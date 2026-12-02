@@ -78,6 +78,18 @@ if (owner) {
   const refresh=document.querySelector('#refresh');
   const logout=document.querySelector('#logout');
   let requestVersion=0;
+  const demoAccess=document.querySelector('#demo-access');
+  api('acceso-demo').then(({usuario,clave})=>{
+    document.querySelector('#demo-user').textContent=usuario;
+    document.querySelector('#demo-password').textContent=clave;
+    document.querySelector('#fill-demo').addEventListener('click',()=>{
+      login.elements.usuario.value=usuario;
+      login.elements.clave.value=clave;
+      login.querySelector('[type="submit"]').focus();
+    });
+    demoAccess.hidden=false;
+  }).catch(()=>{});
+
   function view(authenticated) {
     agenda.hidden=!authenticated;
     login.hidden=authenticated;

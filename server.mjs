@@ -113,6 +113,12 @@ export async function handleRequest(req,res) {
       db.prepare('INSERT INTO reservas (id,nombre,telefono,vehiculo,fecha,hora) VALUES (?,?,?,?,?,?)').run(id,nombre.trim(),phone,vehiculo,fecha,hora);
       return json(res,201,{id,estado:'pendiente'});
     }
+    if (req.method === 'GET' && pathname === '/api/acceso-demo') {
+      if (process.env.PALMERAS_MOSTRAR_ACCESO === '1' || (!process.env.PALMERAS_CLAVE && process.env.PALMERAS_MOSTRAR_ACCESO !== '0')) {
+        return json(res,200,{usuario:username,clave:password});
+      }
+      return json(res,404,{error:'Acceso de demostración deshabilitado.'});
+    }
     if (req.method === 'POST' && pathname === '/api/login') {
       const data = await body(req);
       const attempted = Buffer.from(typeof data.clave === 'string'?data.clave:'');

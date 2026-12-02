@@ -17,3 +17,5 @@ La base SQLite se guarda en `data/reservas.sqlite`. La demo usa cupos y horarios
 ## Despliegue en Sites
 
 El Worker de `hosting/` sirve la misma interfaz y guarda las solicitudes en D1. La migración está en `drizzle/`. Configurá `PALMERAS_CLAVE` como secreto de hosting. El usuario es `admin` de forma predeterminada y se puede configurar con `PALMERAS_USUARIO`. Para generar el artefacto ejecutá `node hosting/build.mjs`.
+
+En un entorno de demostración con datos ficticios, `PALMERAS_MOSTRAR_ACCESO=1` hace visibles las credenciales del panel. Desactivá esa opción y rotá la contraseña antes de usarlo con reservas reales.
