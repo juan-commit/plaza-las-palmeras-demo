@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="es-NI"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agenda | Plaza Las Palmeras</title><link rel="stylesheet" href="/styles.css"><script src="/main.js" defer></script></head>
+<body class="panel-page"><header class="header"><div class="wrap nav"><a class="brand" href="/" aria-label="Plaza Las Palmeras, inicio"><img src="/assets/logo.png" alt="Las Palmeras" width="61" height="60"></a><a class="button outlined" href="/">Volver a la landing</a></div></header>
+<main class="wrap panel" id="owner"><p class="eyebrow">Panel del dueño</p><h1>Agenda de reservas</h1>
+<form id="login" class="card" hidden><h2>Ingresá a la agenda</h2><label>Clave de acceso<input name="clave" type="password" autocomplete="current-password" required></label><button class="button primary" type="submit">Ingresar</button><p class="status" id="login-status" role="status"></p></form>
+<section id="agenda" hidden><div class="toolbar"><h2>Lavado + Corte</h2><div><button class="button light" id="refresh" type="button">Actualizar</button><button class="button light" id="logout" type="button">Cerrar sesión</button></div></div><p class="helper">La confirmación asigna un cupo de autolavado y uno de barbería en la misma franja.</p><p class="status" id="panel-status" role="status"></p><div id="requests"></div></section>
+</main></body></html>
