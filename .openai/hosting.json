@@ -1,7 +1,5 @@
 {
   "project_id": "appgprj_6b104f7ca0e88191adb3f67b8ac2e8cc",
-  "d1": {
-    "binding": "DB"
-  },
+  "d1": "DB",
   "r2": null
 }
