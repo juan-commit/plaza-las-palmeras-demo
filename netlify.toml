@@ -1,0 +1,12 @@
+[build]
+  publish = "public"
+
+[[redirects]]
+  from = "/panel"
+  to = "/panel.html"
+  status = 200
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://plaza-las-palmeras-demo.formalash5.chatgpt.site/api/:splat"
+  status = 200
