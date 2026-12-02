@@ -152,7 +152,7 @@ if (owner) {
     button.disabled=true;
     try {
       status(loginStatus);
-      await api('login',{clave:login.elements.clave.value});
+      await api('login',{usuario:login.elements.usuario.value.trim(),clave:login.elements.clave.value});
       login.reset();
       await load();
     } catch(error) { status(loginStatus,error.message,true); }

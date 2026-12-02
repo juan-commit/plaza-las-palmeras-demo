@@ -71,8 +71,10 @@ export default {
       return result.meta.changes ? json(201,{id,estado:'pendiente'}) : json(409,{error:'La franja cambió. Elegí otro horario.'});
     }
     if(req.method==='POST'&&route==='/api/login') {
-      const {clave}=await parse(req);
-      if(!await matches(clave,env.PALMERAS_CLAVE)) return json(401,{error:'Clave incorrecta.'});
+      const {usuario,clave}=await parse(req);
+      if(usuario!==(env.PALMERAS_USUARIO||'admin')||!await matches(clave,env.PALMERAS_CLAVE)) {
+        return json(401,{error:'Usuario o contraseña incorrectos.'});
+      }
       const session=random()+random();
       await db.batch([
         db.prepare('DELETE FROM sesiones WHERE vence<=?').bind(Date.now()),

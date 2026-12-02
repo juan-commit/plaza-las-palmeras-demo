@@ -5,6 +5,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 
 const port = Number(process.env.PORT || 4840);
+const username = process.env.PALMERAS_USUARIO || 'admin';
 const password = process.env.PALMERAS_CLAVE || 'palmeras-demo';
 mkdirSync(new URL('./data/', import.meta.url), { recursive: true });
 const db = new DatabaseSync(process.env.PALMERAS_DB || fileURLToPath(new URL('./data/reservas.sqlite', import.meta.url)));
@@ -116,7 +117,9 @@ export async function handleRequest(req,res) {
       const data = await body(req);
       const attempted = Buffer.from(typeof data.clave === 'string'?data.clave:'');
       const expected = Buffer.from(password);
-      if (attempted.length!==expected.length || !timingSafeEqual(attempted,expected)) return json(res,401,{error:'Clave incorrecta.'});
+      if (data.usuario!==username || attempted.length!==expected.length || !timingSafeEqual(attempted,expected)) {
+        return json(res,401,{error:'Usuario o contraseña incorrectos.'});
+      }
       for (const [key,until] of sessions) if (until <= Date.now()) sessions.delete(key);
       const key = randomBytes(32).toString('hex');
       sessions.set(key,Date.now()+14400000);

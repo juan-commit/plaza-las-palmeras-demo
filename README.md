@@ -8,7 +8,7 @@ Requiere Node.js 22.16 o posterior. Desde esta carpeta ejecutá `npm start` o ab
 
 - Landing: http://127.0.0.1:4840/
 - Panel: http://127.0.0.1:4840/panel
-- Clave local de prueba: `palmeras-demo`. Se puede cambiar con `PALMERAS_CLAVE`.
+- Acceso local de prueba: usuario `admin` y contraseña `palmeras-demo`. Se pueden configurar con `PALMERAS_USUARIO` y `PALMERAS_CLAVE`.
 
 Enviá una solicitud con datos ficticios. Abrí el panel y confirmá ambos cupos. Podés enviar dos solicitudes para la misma franja y confirmar una para probar cómo el panel permite reubicar la otra. WhatsApp prepara el mensaje y requiere envío manual.
 
@@ -16,4 +16,4 @@ La base SQLite se guarda en `data/reservas.sqlite`. La demo usa cupos y horarios
 
 ## Despliegue en Sites
 
-El Worker de `hosting/` sirve la misma interfaz y guarda las solicitudes en D1. La migración está en `drizzle/`. Configurá `PALMERAS_CLAVE` como secreto de hosting. Para generar el artefacto ejecutá `node hosting/build.mjs`.
+El Worker de `hosting/` sirve la misma interfaz y guarda las solicitudes en D1. La migración está en `drizzle/`. Configurá `PALMERAS_CLAVE` como secreto de hosting. El usuario es `admin` de forma predeterminada y se puede configurar con `PALMERAS_USUARIO`. Para generar el artefacto ejecutá `node hosting/build.mjs`.
