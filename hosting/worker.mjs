@@ -7,7 +7,7 @@ const clock = new Intl.DateTimeFormat('en-GB',{timeZone:'America/Managua',hour:'
 const headers = {
   'Cache-Control':'no-store',
   'X-Content-Type-Options':'nosniff',
-  'Content-Security-Policy':"default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+  'Content-Security-Policy':"default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; frame-src https://maps.google.com https://www.google.com"
 };
 const json = (status,data,extra={}) => Response.json(data,{status,headers:{...headers,...extra}});
 const random = () => Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');

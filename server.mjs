@@ -24,6 +24,10 @@ const assets = new Map(Object.entries({
   '/':['index.html','text/html'], '/panel':['panel.html','text/html'],
   '/styles.css':['styles.css','text/css'], '/main.js':['main.js','text/javascript'],
   '/assets/logo.png':['assets/logo.png','image/png'], '/assets/barberia.webp':['assets/barberia.webp','image/webp'],
+  '/assets/tecnico.webp':['assets/tecnico.webp','image/webp'],
+  '/assets/anuncio-autolavado.jpg':['assets/anuncio-autolavado.jpg','image/jpeg'],
+  '/assets/anuncio-barberia.jpg':['assets/anuncio-barberia.jpg','image/jpeg'],
+  '/assets/anuncio-futbol.jpg':['assets/anuncio-futbol.jpg','image/jpeg'],
   '/assets/futbol.webp':['assets/futbol.webp','image/webp'], '/assets/autolavado.webp':['assets/autolavado.webp','image/webp']
 }).map(([path,[file,type]]) => [path,[readFileSync(new URL('./public/'+file,import.meta.url)),type]]));
 const day = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Managua',year:'numeric',month:'2-digit',day:'2-digit'});
@@ -81,7 +85,7 @@ function confirm(id, hora) {
 export async function handleRequest(req,res) {
   res.setHeader('Cache-Control','no-store');
   res.setHeader('X-Content-Type-Options','nosniff');
-  res.setHeader('Content-Security-Policy',"default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+  res.setHeader('Content-Security-Policy',"default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; frame-src https://maps.google.com https://www.google.com");
   if (!['127.0.0.1:'+port,'localhost:'+port].includes(req.headers.host)) return json(res,403,{error:'Host inválido.'});
   const {pathname,searchParams} = new URL(req.url,'http://127.0.0.1:'+port);
   if (req.method === 'GET' && assets.has(pathname)) {

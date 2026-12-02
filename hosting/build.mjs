@@ -5,7 +5,12 @@ for(const folder of ['server/','.openai/']) await mkdir(new URL(folder,dist),{re
 const routes={
  '/':['index.html','text/html; charset=utf-8'], '/panel':['panel.html','text/html; charset=utf-8'],
  '/styles.css':['styles.css','text/css; charset=utf-8'], '/main.js':['main.js','text/javascript; charset=utf-8'],
- '/assets/logo.png':['assets/logo.png','image/png'], ...Object.fromEntries(['barberia','futbol','autolavado'].map(x=>['/assets/'+x+'.webp',['assets/'+x+'.webp','image/webp']]))
+ '/assets/logo.png':['assets/logo.png','image/png'],
+  '/assets/tecnico.webp':['assets/tecnico.webp','image/webp'],
+  '/assets/anuncio-autolavado.jpg':['assets/anuncio-autolavado.jpg','image/jpeg'],
+  '/assets/anuncio-barberia.jpg':['assets/anuncio-barberia.jpg','image/jpeg'],
+  '/assets/anuncio-futbol.jpg':['assets/anuncio-futbol.jpg','image/jpeg'],
+ ...Object.fromEntries(['barberia','futbol','autolavado'].map(x=>['/assets/'+x+'.webp',['assets/'+x+'.webp','image/webp']]))
 };
 const encoded={};
 for(const [path,[file,type]] of Object.entries(routes)) encoded[path]=[type,(await readFile(new URL('public/'+file,root))).toString('base64')];
